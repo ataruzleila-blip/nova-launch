@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova – Our first store opens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --pagebg:#0c000e; --b1:#190019; --b2:#220a3a; --b3:#2B124C; --b4:#3a1a52;
+  --head:#fff; --text:#D9DCE6; --accent:#DFB6B2; --accent2:#FBE4D8; --ice:#A8DCFF; --dot:#fff;
+  --line:rgba(223,182,178,.5); --field:rgba(255,255,255,.07); --toastbg:rgba(25,0,25,.8);
+  --cardbg:linear-gradient(160deg,rgba(82,43,91,.8),rgba(43,18,76,.9));
+  --btn:#FBE4D8; --btntext:#190019; --pc:#A8DCFF; --rim:#fff; --beige:#E8D5BE;
+}
+[data-theme="beige"]{
+  --pagebg:#cdb594; --b1:#F8EEE1; --b2:#F0E2CF; --b3:#E8D6BC; --b4:#DDC6A5;
+  --head:#2B124C; --text:#4a3350; --accent:#854F6C; --accent2:#522B5B; --ice:#2F7FB8; --dot:#854F6C;
+  --line:rgba(82,43,91,.45); --field:rgba(255,255,255,.55); --toastbg:rgba(255,255,255,.8);
+  --cardbg:linear-gradient(160deg,#F3E4CE,#E4CFB0); --btn:#2B124C; --btntext:#FBE4D8; --pc:#2F7FB8; --rim:#2B124C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--pagebg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.6;padding:0 0 40px;transition:background .4s}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+
+.top{max-width:600px;margin:0 auto;padding:14px 20px;display:flex;gap:12px;justify-content:space-between;align-items:center;font-size:.86rem;color:var(--accent)}
+.top b{font-weight:500;color:var(--head)}
+.top small{display:block;opacity:.8;font-size:.8rem}
+.mode{display:flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.mode button{padding:6px 14px;border-radius:999px;font-size:.82rem;color:var(--text)}
+.mode button[aria-pressed="true"]{background:var(--btn);color:var(--btntext)}
+
+.mail{max-width:600px;margin:0 auto;background:linear-gradient(180deg,var(--b1) 0%,var(--b2) 38%,var(--b3) 64%,var(--b4) 100%);overflow:hidden;border:2px solid var(--line);border-radius:30px;box-shadow:0 0 0 6px rgba(223,182,178,.08),0 24px 70px rgba(0,0,0,.4);transition:background .4s}
+.pad{padding:0 32px}
+
+header{display:flex;flex-direction:column;align-items:center;padding:34px 32px 0;gap:6px}
+header svg{width:54px;height:54px}
+.word{font-family:var(--serif);font-weight:500;font-size:1.9rem;letter-spacing:.42em;padding-left:.42em;color:var(--head);line-height:1}
+.sub{font-size:.78rem;letter-spacing:.3em;padding-left:.3em;color:var(--accent)}
+
+.hero{text-align:center;padding:26px 32px 8px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.3rem,10vw,3.4rem);line-height:1.04;color:var(--head);max-width:11em;margin:0 auto}
+.lead{max-width:30em;margin:16px auto 0;font-size:1rem}
+
+.stage{position:relative;display:grid;place-items:center;width:100%;height:320px;margin-top:6px;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stage::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(168,220,255,.3),rgba(133,79,108,.18) 45%,transparent 70%);animation:breathe 5s ease-in-out infinite}
+.dots{position:absolute;inset:0;background-image:
+  radial-gradient(1.4px 1.4px at 12% 22%,var(--dot),transparent),radial-gradient(1.2px 1.2px at 82% 14%,var(--ice),transparent),
+  radial-gradient(1.6px 1.6px at 90% 60%,var(--dot),transparent),radial-gradient(1.2px 1.2px at 8% 70%,var(--accent),transparent),
+  radial-gradient(1.2px 1.2px at 30% 90%,var(--dot),transparent),radial-gradient(1.4px 1.4px at 68% 86%,var(--ice),transparent),
+  radial-gradient(1.2px 1.2px at 46% 8%,var(--dot),transparent);animation:twinkle 4s ease-in-out infinite alternate}
+.float{position:relative;width:170px;height:170px;transform-style:preserve-3d;animation:float 6s ease-in-out infinite}
+.tilt{width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-22deg) rotateZ(-12deg);filter:drop-shadow(0 0 1.5px var(--rim)) drop-shadow(0 0 10px rgba(168,220,255,.4))}
+.spin{width:100%;height:100%;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.l{position:absolute;inset:0;border-radius:50%;border:7px solid}
+.l.w{inset:7px;border-width:3px}
+.star{position:absolute;top:-12px;left:50%;width:46px;height:46px;margin-left:-23px;filter:drop-shadow(0 0 10px var(--ice)) drop-shadow(0 0 22px rgba(168,220,255,.6));animation:glow 3s ease-in-out infinite}
+.rip{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;border:2px solid var(--pc);opacity:0;pointer-events:none}
+.pulse .rip{animation:ripple 2.4s ease-out forwards}
+.pulse .rip:nth-of-type(2){animation-delay:.35s}
+.pulse .rip:nth-of-type(3){animation-delay:.7s}
+.hint{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--accent);min-height:1.7em}
+
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.chip{padding:7px 16px;border:1.5px solid var(--line);border-radius:999px;font-size:.88rem;color:var(--text);transition:background .2s}
+.chip[aria-pressed="true"]{background:var(--btn);color:var(--btntext);border-color:var(--btn)}
+.sep{width:100%;height:0}
+.toast{margin:14px auto 0;display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border:1.5px solid var(--pc);border-radius:999px;background:var(--toastbg);color:var(--head);font-size:.92rem;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;min-height:42px}
+.toast i{width:9px;height:9px;border-radius:50%;background:var(--pc);box-shadow:0 0 10px var(--pc)}
+.toast.show{opacity:1;transform:none}
+
+.rule{height:2px;background:var(--line);margin:34px 32px;opacity:.7;border-radius:2px}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,7vw,2.3rem);line-height:1.1;color:var(--head)}
+.finish{text-align:center}
+.swatches{display:flex;justify-content:center;gap:14px;margin:18px 0 8px}
+.sw{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);box-shadow:inset 0 0 0 3px var(--b1)}
+.sw[aria-pressed="true"]{border-color:var(--accent2);box-shadow:inset 0 0 0 3px var(--b1),0 0 0 3px var(--line)}
+.fname{font-family:var(--serif);font-size:1.3rem;color:var(--accent2);min-height:1.8rem}
+
+.tabs{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.tab{padding:9px 18px;border:1.5px solid var(--line);border-radius:14px;font-size:.92rem}
+.tab[aria-selected="true"]{background:var(--btn);color:var(--btntext);border-color:var(--btn)}
+.panel{margin-top:14px;padding:20px 22px;border:1.5px solid var(--line);border-radius:20px;background:var(--field)}
+.panel h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--accent2);line-height:1.2}
+.panel p{margin-top:6px}
+
+.card{margin:0 32px;padding:30px 26px;border-radius:26px;text-align:center;background:var(--cardbg);border:2px solid var(--line)}
+.count{display:flex;justify-content:center;gap:10px;margin-bottom:20px}
+.count div{min-width:62px;padding:8px 6px;border:1.5px solid var(--line);border-radius:14px;background:var(--field)}
+.count b{display:block;font-family:var(--serif);font-weight:500;font-size:1.8rem;line-height:1.1;color:var(--head);font-variant-numeric:tabular-nums}
+.count span{font-size:.72rem;color:var(--accent)}
+.when{font-family:var(--serif);font-size:1.7rem;color:var(--head);line-height:1.2}
+.where{margin-top:6px;color:var(--accent)}
+.gift{margin:14px auto 0;max-width:26em;font-size:.95rem}
+.cta{display:inline-block;margin-top:22px;padding:15px 34px;border:2px solid var(--btn);border-radius:999px;background:var(--btn);color:var(--btntext);font-weight:500;font-size:1rem;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(168,220,255,.25)}
+.mini{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.mini a,.mini button{padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;font-size:.86rem;text-decoration:none}
+.mini a:hover,.mini button:hover{background:var(--field)}
+
+form{margin-top:18px;display:grid;gap:14px}
+label{display:grid;gap:5px;font-size:.9rem;color:var(--accent2)}
+input,select{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:14px;background:var(--field);font-size:1rem}
+select option{color:#2B124C}
+.err{color:#ff9aa8;font-size:.86rem;min-height:1.2em}
+[data-theme="beige"] .err{color:#a3243d}
+form .cta{justify-self:start;margin-top:4px}
+.ticket{margin-top:18px;padding:24px;border:2px dashed var(--accent);border-radius:22px;background:var(--cardbg);text-align:center}
+.ticket h3{font-family:var(--serif);font-weight:500;font-size:1.7rem;color:var(--head);line-height:1.15}
+.code{display:inline-block;margin:12px 0 4px;padding:6px 16px;border:1.5px solid var(--line);border-radius:10px;font-family:var(--serif);font-size:1.4rem;letter-spacing:.2em;color:var(--accent2)}
+[hidden]{display:none!important}
+
+.close{text-align:center;padding:44px 32px 30px}
+.close p.tag{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.9rem,8vw,2.6rem);color:var(--head);line-height:1.1}
+.close p.sm{margin-top:10px;color:var(--accent)}
+footer{padding:22px 32px 30px;border-top:2px solid var(--line);text-align:center;font-size:.78rem;color:var(--accent);line-height:1.7}
+
+@keyframes spin{to{transform:rotateY(360deg)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.8}}
+@keyframes twinkle{from{opacity:.45}to{opacity:1}}
+@keyframes glow{50%{transform:scale(1.18);opacity:.85}}
+@keyframes ripple{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(2.1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:460px){.pad,.hero,.close,footer{padding-left:22px;padding-right:22px}.rule{margin:30px 22px}.card{margin:0 16px;padding:26px 16px}.swatches{gap:9px}.sw{width:42px;height:42px}.count{gap:6px}.count div{min-width:54px}.top{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div><b>Subject:</b> Our first store opens on 19 December. You’re invited.<small>Preview: Come meet Nova in person. Tap the ring to see how it works.</small></div>
+  <div class="mode" role="group" aria-label="Color mode">
+    <button id="mNight" aria-pressed="true">Night</button>
+    <button id="mBeige" aria-pressed="false">Beige</button>
+  </div>
+</div>
+
+<main class="mail">
+  <header>
+    <svg id="logo" viewBox="0 0 60 60" fill="none" aria-hidden="true"></svg>
+    <div class="word">NOVA</div>
+    <div class="sub">smart ring</div>
+  </header>
+
+  <section class="hero">
+    <h1>Our first store opens. Come meet Nova.</h1>
+    <p class="lead">Choose who to reach and what to send, then tap the ring. This is what one tap does.</p>
+
+    <div class="ctrl" id="people" role="group" aria-label="Send to"></div>
+    <div class="ctrl" id="kinds" role="group" aria-label="Message type"></div>
+
+    <button class="stage" id="stage" aria-label="Tap the ring to send your message">
+      <div class="dots"></div>
+      <div class="rip"></div><div class="rip"></div><div class="rip"></div>
+      <div class="float">
+        <svg class="star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0Q20.8 19.2 40 20Q20.8 20.8 20 40Q19.2 20.8 0 20Q19.2 19.2 20 0Z" fill="#fff"/></svg>
+        <div class="tilt"><div class="spin" id="ring"></div></div>
+      </div>
+    </button>
+    <p class="hint" id="hint">Tap the ring</p>
+    <div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toastText"></span></div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section class="pad finish">
+    <h2>Five finishes, one light.</h2>
+    <div class="swatches" id="swatches" role="group" aria-label="Choose a finish"></div>
+    <div class="fname" id="fname">Titanium grey</div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section class="pad">
+    <h2>Step inside the constellation.</h2>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="panel" id="panel" role="tabpanel"><h3></h3><p></p></div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section class="card" id="event">
+    <div class="count" id="count" aria-label="Time until opening">
+      <div><b id="cd">0</b><span>days</span></div><div><b id="ch">0</b><span>hours</span></div><div><b id="cm">0</b><span>minutes</span></div><div><b id="cs">0</b><span>seconds</span></div>
+    </div>
+    <div class="when">Saturday 19 December, 6 pm</div>
+    <div class="where">Nova Store, Tashkent</div>
+    <p class="gift">Opening night guests get a free engraving on their first ring.</p>
+    <a class="cta" href="#rsvp" id="reserve">Reserve my invitation</a>
+    <div class="mini">
+      <button id="cal">Add to calendar</button>
+      <a id="map" href="#" target="_blank" rel="noopener">Open in Maps</a>
+      <button id="copy">Copy address</button>
+      <button id="share">Share</button>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section class="pad" id="rsvp">
+    <h2>Save your place.</h2>
+    <form id="form" novalidate>
+      <label>Your name<input id="fn" type="text" autocomplete="name" placeholder="Laylo"></label>
+      <label>Email<input id="fe" type="email" autocomplete="email" placeholder="you@example.com"></label>
+      <label>Guests
+        <select id="fg"><option value="1">Just me</option><option value="2">Me and one guest</option><option value="3">Me and two guests</option></select>
+      </label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="cta" type="submit">Confirm my spot</button>
+    </form>
+    <div class="ticket" id="ticket" hidden>
+      <h3 id="tt"></h3>
+      <div class="code" id="tc"></div>
+      <p id="tp"></p>
+      <div class="mini"><button id="cal2">Add to calendar</button><button id="share2">Share</button></div>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="tag">One tap. Always there.</p>
+    <p class="sm">More than a ring. A circle of care.</p>
+  </section>
+
+  <footer>
+    You choose who is connected, and when.<br>
+    <a href="#">Unsubscribe</a> &nbsp;|&nbsp; <a href="#">Privacy</a><br>
+    Nova by Team Nova, Tashkent, Uzbekistan
+  </footer>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var N=28, ring=$('ring'), layers=[];
+  for(var i=0;i<N;i++){
+    var z=(i-(N-1)/2)*1.15;
+    var o=document.createElement('div'); o.className='l'; o.style.transform='translateZ('+z+'px)';
+    var w=document.createElement('div'); w.className='l w'; w.style.transform='translateZ('+z+'px)';
+    ring.appendChild(w); ring.appendChild(o); layers.push([o,w]);
+  }
+  var cur;
+  function paint(f){
+    cur=f;
+    layers.forEach(function(p,i){
+      var k=Math.sin(Math.PI*i/(N-1)), L=f.l-8+24*k, edge=(i<2||i>N-3);
+      if(edge) L=Math.min(f.l+30,94);
+      p[0].style.borderColor='hsl('+f.h+','+f.s+'%,'+L+'%)';
+      p[1].style.borderColor='hsl('+f.h+','+f.s+'%,'+Math.max(L-32,8)+'%)';
+    });
+  }
+  var finishes=[
+    {n:'Titanium grey',h:225,s:6,l:50},
+    {n:'Polished silver',h:220,s:14,l:72},
+    {n:'Graphite',h:265,s:10,l:30},
+    {n:'Ice blue',h:203,s:72,l:68},
+    {n:'Champagne beige',h:33,s:42,l:70}
+  ];
+  var box=$('swatches'), fname=$('fname');
+  finishes.forEach(function(f,i){
+    var b=document.createElement('button'); b.className='sw'; b.setAttribute('aria-label',f.n);
+    b.style.background='hsl('+f.h+','+f.s+'%,'+f.l+'%)'; b.setAttribute('aria-pressed',i===0);
+    b.onclick=function(){paint(f);fname.textContent=f.n;
+      [].forEach.call(box.children,function(c){c.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')};
+    box.appendChild(b);
+  });
+  paint(finishes[0]);
+
+  // logo
+  function star(cx,cy,r){return 'M'+cx+' '+(cy-r)+'Q'+cx+' '+cy+' '+(cx+r)+' '+cy+'Q'+cx+' '+cy+' '+cx+' '+(cy+r)+'Q'+cx+' '+cy+' '+(cx-r)+' '+cy+'Q'+cx+' '+cy+' '+cx+' '+(cy-r)+'Z'}
+  var out='<circle cx="30" cy="34" r="20" stroke="currentColor" stroke-width="1" opacity=".75"/>';
+  for(var j=1;j<9;j++){var a=-Math.PI/2+j*2*Math.PI/9; out+='<path d="'+star(30+20*Math.cos(a),34+20*Math.sin(a),2.8)+'" fill="currentColor"/>'}
+  out+='<path d="'+star(30,14,7.5)+'" fill="var(--ice)"/>';
+  $('logo').innerHTML=out; $('logo').style.color='var(--head)';
+
+  // theme
+  function theme(t){
+    document.documentElement.setAttribute('data-theme',t);
+    $('mNight').setAttribute('aria-pressed',t==='night'); $('mBeige').setAttribute('aria-pressed',t==='beige');
+  }
+  $('mNight').onclick=function(){theme('night')}; $('mBeige').onclick=function(){theme('beige')};
+
+  // tap demo with choices
+  var people=['Mom','Sister','Best friend'], kinds=[{k:'ok',t:'I’m OK'},{k:'help',t:'I need help'}], who=people[0], kind=kinds[0];
+  function chips(id,items,label,onpick){
+    var host=$(id);
+    items.forEach(function(it,i){
+      var b=document.createElement('button'); b.className='chip'; b.textContent=label(it); b.setAttribute('aria-pressed',i===0);
+      b.onclick=function(){onpick(it);[].forEach.call(host.children,function(c){c.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')};
+      host.appendChild(b);
+    });
+  }
+  chips('people',people,function(p){return 'To '+p},function(p){who=p});
+  chips('kinds',kinds,function(k){return k.t},function(k){kind=k});
+  var stage=$('stage'), toast=$('toast'), hint=$('hint'), t;
+  function pulse(color){stage.style.setProperty('--pc',color||'');stage.classList.remove('pulse');void stage.offsetWidth;stage.classList.add('pulse')}
+  stage.addEventListener('click',function(){
+    var help=kind.k==='help', c=help?'#ff7a8d':'';
+    pulse(c); toast.style.setProperty('--pc',c||'var(--ice)');
+    $('toastText').textContent=help?'“I need help” alert sent to '+who:'“I’m OK” sent to '+who;
+    toast.classList.add('show'); hint.textContent='Sent. That is all it takes.';
+    clearTimeout(t); t=setTimeout(function(){toast.classList.remove('show');hint.textContent='Tap the ring'},3400);
+  });
+  setTimeout(function(){pulse()},900); setInterval(function(){pulse()},6000);
+
+  // store tour
+  var zones=[
+    ['Entrance','An entrance that lets you breathe','The first few steps are open and quiet, so you can arrive before you start looking.'],
+    ['Power wall','All four finishes, lit like stars','The first wall you see shows every finish, with new arrivals at eye level.'],
+    ['Tap bar','Send an “I’m OK” across the room','Put on a Nova and message a friend standing at the other end of the store.']
+  ], tabs=$('tabs'), panel=$('panel');
+  function zone(i){
+    [].forEach.call(tabs.children,function(c,k){c.setAttribute('aria-selected',k===i)});
+    panel.querySelector('h3').textContent=zones[i][1]; panel.querySelector('p').textContent=zones[i][2];
+  }
+  zones.forEach(function(z,i){var b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.textContent=z[0];b.onclick=function(){zone(i)};tabs.appendChild(b)});
+  zone(0);
+
+  // countdown to 19 Dec 2026, 18:00 Tashkent time
+  var target=new Date('2026-12-19T18:00:00+05:00').getTime();
+  function tick(){
+    var d=Math.max(0,target-Date.now()), s=Math.floor(d/1000);
+    $('cd').textContent=Math.floor(s/86400); $('ch').textContent=String(Math.floor(s%86400/3600)).padStart(2,'0');
+    $('cm').textContent=String(Math.floor(s%3600/60)).padStart(2,'0'); $('cs').textContent=String(s%60).padStart(2,'0');
+  }
+  tick(); setInterval(tick,1000);
+
+  // calendar, maps, copy, share
+  var addr='Nova Store, Tashkent, Uzbekistan';
+  $('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(addr);
+  function ics(){
+    var s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nova//Launch//EN','BEGIN:VEVENT','UID:nova-launch-20261219@nova','DTSTAMP:20261129T000000Z',
+      'DTSTART:20261219T130000Z','DTEND:20261219T150000Z','SUMMARY:Nova store opening','LOCATION:'+addr,'DESCRIPTION:Come meet Nova. One tap. Always there.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'})); a.download='nova-store-opening.ics'; a.click();
+  }
+  $('cal').onclick=ics; $('cal2').onclick=ics;
+  function flash(btn,txt){var o=btn.textContent;btn.textContent=txt;setTimeout(function(){btn.textContent=o},1800)}
+  $('copy').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(addr):Promise.reject()).then(function(){flash(b,'Copied')},function(){flash(b,'Press Ctrl+C')})};
+  function share(){var b=this,d={title:'Nova store opening',text:'Nova opens its first store on 19 December. Come meet the ring.',url:location.href};
+    if(navigator.share){navigator.share(d).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(function(){flash(b,'Link copied')})}}
+  $('share').onclick=share; $('share2').onclick=share;
+
+  // RSVP
+  $('reserve').addEventListener('click',function(){setTimeout(function(){$('fn').focus({preventScroll:true})},500)});
+  $('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=$('fn').value.trim(), m=$('fe').value.trim(), g=$('fg').value, err=$('err');
+    if(n.length<2){err.textContent='Enter your name so we can print your invitation.';$('fn').focus();return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){err.textContent='Enter a valid email address, like name@example.com.';$('fe').focus();return}
+    err.textContent='';
+    var code='NOVA-'+Math.random().toString(36).slice(2,6).toUpperCase();
+    $('tt').textContent=n+', your place is saved.'; $('tc').textContent=code;
+    $('tp').textContent=(g==='1'?'1 guest':g+' guests')+' on 19 December at 6 pm. Show this code at the door.';
+    $('form').hidden=true; $('ticket').hidden=false; pulse();
+  });
+})();
+</script>
+</body>
+</html>
